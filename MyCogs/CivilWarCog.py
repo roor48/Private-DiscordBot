@@ -1,8 +1,8 @@
 import discord
 from discord.ext import commands
 from discord import app_commands
-import random
-import asyncio
+from random import shuffle
+from asyncio import sleep as async_sleep
 
 from .errors import handle_error
 from .AdminManager import is_admin
@@ -89,13 +89,13 @@ class CivilView(discord.ui.View):
         joined_user = self.joined.copy()
         teams = [[] for _ in range(self.team_count)]
         
-        random.shuffle(joined_user)
+        shuffle(joined_user)
         # 사용자들을 각 팀에 나누기
         index = 0
         for user in joined_user:
             teams[index].append(user.mention)
             index = (index + 1) % self.team_count
-        random.shuffle(teams)
+        shuffle(teams)
 
         # 각 팀을 멘션하여 출력
         embed = discord.Embed(title=f'{self.__game_count}번째 게임')
@@ -243,7 +243,7 @@ class CivilWarCog(commands.Cog):
         CivilWarCog.civil_count += 1
 
         # 대기 후 내전 종료
-        await asyncio.sleep(86400)
+        await async_sleep(86400)
         await view.expiration_message()
 
     @app_commands.command(name="print-civil")
