@@ -5,6 +5,7 @@ description = "A modern Discord bot with music and various features"
 readme = "README.md"
 requires-python = ">=3.10.12"
 dependencies = [
+    "beautifulsoup4>=4.14.2",
     "discord-py>=2.4.0",
     "pynacl>=1.5.0",
     "python-dotenv>=1.0.1",
