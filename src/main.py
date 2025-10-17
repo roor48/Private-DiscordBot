@@ -20,6 +20,7 @@ class MyClient(commands.Bot):
         await self.add_cog(CivilWarCog(self)) # 내전 관련 Cog
         await self.add_cog(SimpleCommandsCog(self)) # 간단한 명령어 Cog
         await self.add_cog(MusicCog(self)) # 음악 관련 Cog
+        await self.add_cog(AsciiArtCog(self)) # 아스키 아트 Cog
 
         # sync to all servers if no specification
         await self.tree.sync()
