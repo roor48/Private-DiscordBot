@@ -29,7 +29,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 uv venv
 source .venv/bin/activate  # Linux/Mac
 # 또는
-.venv\Scripts\activate  # Windows
+source .venv\Scripts\activate  # Windows
 uv sync
 ```
 
@@ -48,12 +48,12 @@ python src/main.py
 
 1. 이미지 빌드
 ```bash
-docker build -t discord-bot .
+docker build -t discord-bot:latest .
 ```
 
 2. 컨테이너 실행
 ```bash
-docker run -d --env-file .env discord-bot
+docker run -t --rm --env-file .env discord-bot:latest
 ```
 
 또는 `run.sh` 스크립트 사용:
@@ -69,6 +69,7 @@ Private-DiscordBot/
 │   ├── main.py           # 봇 메인 파일
 │   └── cogs/             # Cog 확장 모듈
 │       ├── __init__.py
+        ├── AsciiArtCog.py
 │       ├── CivilWarCog.py
 │       ├── MusicCog.py
 │       └── SimpleCommandsCog.py
@@ -77,10 +78,3 @@ Private-DiscordBot/
 ├── uv.lock              # 의존성 잠금 파일
 └── README.md
 ```
-
-## 개발
-
-새로운 Cog 추가:
-1. `src/cogs/` 디렉토리에 새 파일 생성
-2. `discord.ext.commands.Cog`를 상속받는 클래스 작성
-3. `src/main.py`에서 Cog 로드
