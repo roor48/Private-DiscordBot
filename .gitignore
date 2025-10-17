@@ -1,5 +1,32 @@
+# Environment
 .env
-*test*
-__pycache__
+.venv/
+venv/
+*.pyc
+__pycache__/
+
+# OS
 .DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Test files
+*test*
+
+# Cookies and cache
 *cookie*
+!cookies.txt.example
+*.log
+
+# UV
+.python-version
+
+# Build artifacts
+dist/
+build/
+*.egg-info/

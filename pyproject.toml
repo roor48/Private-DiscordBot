@@ -1,7 +1,7 @@
 [project]
 name = "private-discordbot"
 version = "0.1.0"
-description = "Add your description here"
+description = "A modern Discord bot with music and various features"
 readme = "README.md"
 requires-python = ">=3.10.12"
 dependencies = [
@@ -10,3 +10,16 @@ dependencies = [
     "python-dotenv>=1.0.1",
     "yt-dlp>=2024.12.23",
 ]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[dependency-groups]
+dev = []
+
+[project.scripts]
+bot = "src.main:main"

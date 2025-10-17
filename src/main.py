@@ -2,12 +2,11 @@ import os
 import discord
 from discord.ext import commands
 
-from MyCogs import *
+from cogs import *
 
 from dotenv import load_dotenv
 load_dotenv()
 del load_dotenv
-
 
 class MyClient(commands.Bot):
     def __init__(self, *, intents: discord.Intents):
